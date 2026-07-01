@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voice-booking-agent"
+version = "0.1.0"
+description = "Multi-turn voice booking agent: slot-filling state machine with task-completion evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = ["voice-ai", "booking", "slot-filling", "dialogue", "state-machine", "evaluation"]
+
+dependencies = ["pydantic>=2.7"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.2",
+]
+
+[project.scripts]
+voice-booking = "voice_booking.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tahasiddiquii/voice-booking-agent"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_booking"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+addopts = "-q"
+testpaths = ["tests"]
